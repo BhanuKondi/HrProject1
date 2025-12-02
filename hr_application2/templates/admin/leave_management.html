@@ -15,7 +15,16 @@
 
     <!-- ========================= HOLIDAYS TAB ========================= -->
     <div id="holidays" class="tab-content" style="display:none;">
-        <h3>Company Holidays</h3>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <h3>Company Holidays</h3>
+
+            <!-- Add Holiday Button -->
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addHolidayModal">
+                + Add Holiday
+            </button>
+        </div>
+
         <table class="table table-striped mt-3">
             <thead>
                 <tr>
@@ -24,7 +33,7 @@
                     <th>Date</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="holidays-table-body">
                 {% for h in holidays %}
                 <tr>
                     <td>{{ loop.index }}</td>
@@ -85,6 +94,39 @@
     </div>
 </div>
 
+<!-- ========================= ADD HOLIDAY MODAL ========================= -->
+<div class="modal fade" id="addHolidayModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="POST" action="{{ url_for('admin_leaves.add_holiday') }}" class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Add New Holiday</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="mb-3">
+          <label class="form-label">Holiday Name</label>
+          <input type="text" name="occasion" class="form-control" required placeholder="e.g., Independence Day">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input type="date" name="date" class="form-control" required>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Add Holiday</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
 <script>
 function showTab(tabId) {
     document.querySelectorAll(".tab-content").forEach(sec => sec.style.display = "none");
@@ -126,6 +168,7 @@ function approve(id){
     fetch(`/admin/leaves/leave/approve/${id}`, {method:"POST"})
         .then(()=>loadApprovals());
 }
+
 function reject(id){
     fetch(`/admin/leaves/leave/reject/${id}`, {method:"POST"})
         .then(()=>loadApprovals());
@@ -155,6 +198,7 @@ function loadSummary() {
 }
 
 // Show Holidays tab by default
-window.onload = function(){ showTab('holidays'); }
+window.onload = () => showTab('holidays');
 </script>
+
 {% endblock %}

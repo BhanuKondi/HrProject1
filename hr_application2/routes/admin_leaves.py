@@ -124,3 +124,21 @@ def leave_summary():
         })
 
     return jsonify(summary)
+@admin_lbp.route("/add-holiday", methods=["GET", "POST"])
+def add_holiday():
+    if request.method == "POST":
+        occasion = request.form.get("occasion")   # NOT name
+        date = request.form.get("date")           # this is correct
+
+        if not occasion or not date:
+            
+            return redirect(url_for("admin_leaves.add_holiday"))
+
+        new_holiday = Holiday(occasion=occasion, date=date)
+        db.session.add(new_holiday)
+        db.session.commit()
+
+        
+        return redirect(url_for("admin_leaves.leave_management"))
+
+    return render_template("admin/add_holiday.html")
